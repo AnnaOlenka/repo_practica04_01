@@ -1,0 +1,84 @@
+:root {
+  --forest: #143d2b;
+  --moss: #3d6b4c;
+  --sun: #f8b84e;
+  --ink: #14211a;
+}
+
+body {
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f8faf7;
+}
+
+.brand-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #102018;
+  background: var(--sun);
+  font-weight: 800;
+}
+
+.hero {
+  min-height: 74vh;
+  position: relative;
+  overflow: hidden;
+  background: #123425;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .72;
+}
+
+.room-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.offer-badge {
+  background: #fff6dc;
+  color: #553400;
+  border: 1px solid #f1d38a;
+}
+
+.btn-primary {
+  --bs-btn-bg: #1e5b3f;
+  --bs-btn-border-color: #1e5b3f;
+  --bs-btn-hover-bg: #164530;
+  --bs-btn-hover-border-color: #164530;
+  --bs-btn-focus-shadow-rgb: 30, 91, 63;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #1e5b3f;
+  box-shadow: 0 0 0 .25rem rgba(30, 91, 63, .18);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1080;
+  padding: .75rem 1rem;
+  background: #ffffff;
+  color: #143d2b;
+  border-radius: .5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-footer {
+  background: var(--forest);
+  color: #ffffff;
+}

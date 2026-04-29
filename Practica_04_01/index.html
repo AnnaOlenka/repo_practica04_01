@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Reserva habitaciones boutique y glamping premium con ofertas, formulario accesible y experiencia responsiva.">
+    <meta name="keywords" content="reserva hotel, glamping, habitaciones, escapadas, hospedaje boutique">
+    <meta name="author" content="Practica Bootstrap 5 y Tailwind CSS">
+    <meta property="og:title" content="Altura Verde - Hotel y Glamping">
+    <meta property="og:description" content="Encuentra cabanas, suites y domos con ofertas para tu proxima escapada.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80">
+    <title>Altura Verde | Reserva de Hotel y Glamping</title>
+
+    <!-- Carga de los frameworks por CDN para aprovechar cache global y evitar configuraciones locales.  -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        prefix: 'tw-',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif']
+            }
+          }
+        }
+      };
+    </script>
+    <!--
+      Comparacion de paradigmas:
+      - Bootstrap aporta componentes listos y grillas declarativas: navbar, collapse, cards, forms, row/col-md-4.
+      - Tailwind aporta utilidades atomicas para ajustes rapidos: tw-shadow-md, tw-py-3, tw-rounded-xl, hover:tw-scale-105.
+      - Conflictos de especificidad: se usa prefijo tw- para aislar utilidades Tailwind frente a clases Bootstrap como .container, .btn o .card.
+      - No se usan importaciones CSS ni media queries manuales; la responsividad queda en breakpoints nativos de ambos frameworks.
+    -->
+
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg bg-white sticky-top tw-shadow-md tw-py-3" aria-label="Navegacion principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          Altura Verde
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu de navegacion">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center tw-gap-2">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#habitaciones">Habitaciones</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reserva">Reserva</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Experiencias
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#habitaciones">Domos panoramicos</a></li>
+                <li><a class="dropdown-item" href="#habitaciones">Suites familiares</a></li>
+                <li><a class="dropdown-item" href="#reserva">Paquetes romanticos</a></li>
+              </ul>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-primary tw-px-4" href="#reserva">Reservar</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main id="contenido">
+      <section id="inicio" class="hero d-flex align-items-center text-white">
+        <img class="hero-media" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80" alt="">
+        <div class="position-absolute top-0 start-0 w-100 h-100 tw-bg-gradient-to-r tw-from-emerald-950/95 tw-via-emerald-900/70 tw-to-emerald-800/10" aria-hidden="true"></div>
+        <div class="container py-5 position-relative">
+          <div class="tw-max-w-3xl d-flex flex-column gap-4">
+            <div class="d-flex flex-wrap gap-2" aria-label="Ofertas destacadas">
+              <span class="badge rounded-pill text-bg-light text-dark tw-px-3 tw-py-2">Hasta 30% off</span>
+              <span class="badge rounded-pill offer-badge tw-px-3 tw-py-2">Desayuno incluido</span>
+            </div>
+            <h1 class="display-3 fw-bold tw-text-balance">Reserva una escapada de hotel o glamping entre montanas</h1>
+            <p class="lead tw-text-balance">
+              Habitaciones boutique, domos privados y experiencias al aire libre con confirmacion inmediata y tarifas flexibles.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-3">
+              <a class="btn btn-primary btn-lg tw-shadow-lg" href="#reserva">Buscar disponibilidad</a>
+              <a class="btn btn-outline-light btn-lg" href="#habitaciones">Ver habitaciones</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-4 bg-white border-bottom">
+        <div class="container">
+          <div class="row g-3 text-center text-md-start">
+            <div class="col-md-4">
+              <span class="badge text-bg-success tw-mb-2">Cancelacion flexible</span>
+              <p class="mb-0 fw-semibold">Modifica tu fecha hasta 48 horas antes.</p>
+            </div>
+            <div class="col-md-4">
+              <span class="badge text-bg-warning text-dark tw-mb-2">Oferta temporada</span>
+              <p class="mb-0 fw-semibold">Noches desde S/ 249 en dias seleccionados.</p>
+            </div>
+            <div class="col-md-4">
+              <span class="badge text-bg-info text-dark tw-mb-2">Pet friendly</span>
+              <p class="mb-0 fw-semibold">Cabanas habilitadas para viajar con mascota.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="habitaciones" class="py-5">
+        <div class="container">
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-success tw-mb-3">Estancias disponibles</span>
+              <h2 class="display-6 fw-bold mb-2">Habitaciones y glamping</h2>
+              <p class="lead mb-0 text-secondary">Elige entre suites, domos y cabanas preparadas para descansar sin perder comodidad.</p>
+            </div>
+            <div class="dropdown">
+              <button class="btn btn-outline-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Ordenar por
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Mejor oferta</a></li>
+                <li><a class="dropdown-item" href="#">Precio menor</a></li>
+                <li><a class="dropdown-item" href="#">Mas valoradas</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <article class="card h-100 room-card tw-rounded-xl tw-shadow-lg tw-transition tw-duration-300 hover:tw-scale-105">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Suite boutique con cama amplia y vista al paisaje">
+                <div class="card-body d-flex flex-column gap-2">
+                  <div class="d-flex justify-content-between align-items-start gap-2">
+                    <h3 class="h5 card-title mb-0">Suite Bosque</h3>
+                    <span class="badge offer-badge">-20%</span>
+                  </div>
+                  <p class="card-text text-secondary">Cama king, tina privada, terraza y desayuno artesanal para dos personas.</p>
+                  <p class="fw-bold fs-5 mt-auto mb-0">S/ 329 <span class="fs-6 fw-normal text-secondary">/ noche</span></p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-4">
+              <article class="card h-100 room-card tw-rounded-xl tw-shadow-lg tw-transition tw-duration-300 hover:tw-scale-105">
+                <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Domo glamping iluminado bajo cielo despejado">
+                <div class="card-body d-flex flex-column gap-2">
+                  <div class="d-flex justify-content-between align-items-start gap-2">
+                    <h3 class="h5 card-title mb-0">Domo Estelar</h3>
+                    <span class="badge text-bg-success">Popular</span>
+                  </div>
+                  <p class="card-text text-secondary">Domo panoramico, fogata guiada, calefaccion y kit de picnic nocturno.</p>
+                  <p class="fw-bold fs-5 mt-auto mb-0">S/ 389 <span class="fs-6 fw-normal text-secondary">/ noche</span></p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-4">
+              <article class="card h-100 room-card tw-rounded-xl tw-shadow-lg tw-transition tw-duration-300 hover:tw-scale-105">
+                <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Cabana familiar de madera con sala luminosa">
+                <div class="card-body d-flex flex-column gap-2">
+                  <div class="d-flex justify-content-between align-items-start gap-2">
+                    <h3 class="h5 card-title mb-0">Cabana Familiar</h3>
+                    <span class="badge text-bg-warning text-dark">4x3</span>
+                  </div>
+                  <p class="card-text text-secondary">Dos dormitorios, cocina equipada, hamacas y acceso directo a senderos.</p>
+                  <p class="fw-bold fs-5 mt-auto mb-0">S/ 459 <span class="fs-6 fw-normal text-secondary">/ noche</span></p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reserva" class="py-5 bg-white">
+        <div class="container">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-5">
+              <span class="badge text-bg-success tw-mb-3">Reserva segura</span>
+              <h2 class="display-6 fw-bold mb-3">Confirma tu estancia</h2>
+              <p class="lead text-secondary">
+                Cuentanos tus fechas y preferencias para enviarte una confirmacion clara y sin sorpresas.
+              </p>
+              <div class="p-4 border tw-rounded-xl bg-light">
+                <p class="fw-semibold mb-2">Tu estadia incluye</p>
+                <ul class="mb-0 text-secondary">
+                  <li>Desayuno regional servido cada manana.</li>
+                  <li>Asistencia por WhatsApp antes y durante el viaje.</li>
+                  <li>Acceso a senderos, miradores y zona de fogata.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <form class="needs-validation p-4 border tw-rounded-xl tw-shadow-lg" novalidate aria-label="Formulario de reserva">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="nombre" class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Maria Torres" required aria-describedby="nombreFeedback">
+                    <div id="nombreFeedback" class="invalid-feedback">Ingresa tu nombre completo.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="correo" class="form-label">Correo electronico</label>
+                    <input type="email" class="form-control tw-peer" id="correo" name="correo" placeholder="maria@email.com" required aria-describedby="correoFeedback correoAyuda">
+                    <div id="correoAyuda" class="form-text">Recibiras la confirmacion en este correo.</div>
+                    <div id="correoFeedback" class="invalid-feedback tw-hidden peer-invalid:tw-block">Escribe un correo valido.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="entrada" class="form-label">Fecha de entrada</label>
+                    <input type="date" class="form-control" id="entrada" name="entrada" required aria-describedby="entradaFeedback">
+                    <div id="entradaFeedback" class="invalid-feedback">Selecciona una fecha de entrada.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="salida" class="form-label">Fecha de salida</label>
+                    <input type="date" class="form-control" id="salida" name="salida" required aria-describedby="salidaFeedback">
+                    <div id="salidaFeedback" class="invalid-feedback">Selecciona una fecha de salida.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="habitacion" class="form-label">Tipo de estancia</label>
+                    <select class="form-select" id="habitacion" name="habitacion" required aria-describedby="habitacionFeedback">
+                      <option value="">Elige una opcion</option>
+                      <option>Suite Bosque</option>
+                      <option>Domo Estelar</option>
+                      <option>Cabana Familiar</option>
+                    </select>
+                    <div id="habitacionFeedback" class="invalid-feedback">Selecciona una estancia.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="huespedes" class="form-label">Huespedes</label>
+                    <input type="number" class="form-control" id="huespedes" name="huespedes" min="1" max="8" value="2" required aria-describedby="huespedesFeedback">
+                    <div id="huespedesFeedback" class="invalid-feedback">Indica entre 1 y 8 huespedes.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="mensaje" class="form-label">Solicitud especial</label>
+                    <textarea class="form-control" id="mensaje" name="mensaje" rows="3" aria-describedby="mensajeAyuda" placeholder="Cena privada, cuna, aniversario..."></textarea>
+                    <div id="mensajeAyuda" class="form-text">Opcional. Lo revisaremos antes de confirmar.</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="" id="terminos" required aria-describedby="terminosFeedback">
+                      <label class="form-check-label" for="terminos">
+                        Acepto las politicas de reserva y tratamiento de datos.
+                      </label>
+                      <div id="terminosFeedback" class="invalid-feedback">Debes aceptar las politicas para continuar.</div>
+                    </div>
+                  </div>
+                  <div class="col-12 d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
+                    <button class="btn btn-primary btn-lg tw-shadow-md" type="submit">Solicitar reserva</button>
+                    <span class="text-secondary">Respuesta estimada: menos de 15 minutos.</span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer py-4">
+      <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0 fw-semibold">Altura Verde Hotel & Glamping</p>
+        <p class="mb-0">Reservas, experiencias privadas y escapadas de fin de semana.</p>
+      </div>
+    </footer>
+
+    <!--
+      Accesibilidad, rendimiento y SEO:
+      - Labels vinculados con for/id y ayudas mediante aria-describedby.
+      - Validacion UI con Bootstrap .was-validated y .is-invalid, mas estado peer de Tailwind en correo.
+      - Contraste objetivo >= 4.5:1 en textos principales; hero usa overlay oscuro sobre imagen.
+      - Imagenes optimizadas por parametros remotos w/q y estructura semantica con main, sections y un h1.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      (() => {
+        const forms = document.querySelectorAll('.needs-validation');
+
+        Array.from(forms).forEach((form) => {
+          form.addEventListener('submit', (event) => {
+            const invalidControls = form.querySelectorAll(':invalid');
+            form.querySelectorAll('.is-invalid').forEach((control) => control.classList.remove('is-invalid'));
+
+            if (!form.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+              invalidControls.forEach((control) => control.classList.add('is-invalid'));
+            }
+
+            form.classList.add('was-validated');
+          }, false);
+        });
+      })();
+    </script>
+  </body>
+</html>
